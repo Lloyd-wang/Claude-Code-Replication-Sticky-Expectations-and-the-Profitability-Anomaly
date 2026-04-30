@@ -1,0 +1,272 @@
+% =============================================================================
+% Replication tables for Bouchaud, Krüger, Landier, Thesmar (2019, JF)
+% Final version with IBES detail history (analyst-level)
+% =============================================================================
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{amsmath,amssymb}
+\title{Replication Tables\\\emph{Sticky Expectations and the Profitability Anomaly}\\\small Bouchaud, Krüger, Landier, Thesmar (2019, JF)}
+\date{}
+\begin{document}\maketitle
+
+\noindent
+\textbf{Methodology:} (i) consensus forecasts $F_{t-h}\pi_{f,t}$ are
+constructed from the IBES detail history (25.6M analyst-firm-FYE rows) as the
+median across analysts of each analyst's first forecast in the 45-day window
+after the FY $t-h$ announcement. (ii) The 5$\times$IQR observation trim is
+applied to LEVEL variables ($cf$, $\Delta cf$, trend, $F/p$, $\pi/p$) and to
+the cross-sections of $\lambda_a, \lambda_f$, but NOT to fe/rev observations
+prior to per-analyst (per-firm) OLS — observation-level trimming there
+attenuates the slope. (iii) Analyst Experience uses sample-bounded first year.
+(iv) Table II uses NYSE-only quintile breakpoints. $t$-statistics in
+parentheses; $^{*}\,p<0.10$, $^{**}\,p<0.05$, $^{***}\,p<0.01$.
+
+\begin{table}[h!]\centering
+\caption{Summary Statistics}
+\begin{threeparttable}\small
+\begin{tabular}{lrrrrrrrr}\toprule
+Variable & N & Mean & SD & Min & p25 & p50 & p75 & Max \\\midrule
+$(\pi_{f,t}-F_{t-1}\pi_{f,t})/P_{f,t-2}$ & 75{,}931 & $-0.007$ & 0.032 & $-0.130$ & $-0.017$ & $-0.001$ & 0.006 & 0.127 \\
+$(\pi_{f,t}-F_{t-2}\pi_{f,t})/P_{f,t-2}$ & 63{,}033 & $-0.016$ & 0.049 & $-0.242$ & $-0.034$ & $-0.007$ & 0.006 & 0.224 \\
+$(F_{t-1}\pi-F_{t-2}\pi)/P_{f,t-2}$ & 62{,}270 & $-0.009$ & 0.031 & $-0.140$ & $-0.021$ & $-0.004$ & 0.004 & 0.132 \\
+$(F_{t-2}\pi-F_{t-3}\pi)/P_{f,t-3}$ & 16{,}986 & $-0.007$ & 0.033 & $-0.144$ & $-0.019$ & $-0.003$ & 0.007 & 0.137 \\
+$(\pi_{f,t-1}-\pi_{f,t-2})/P_{f,t-2}$ & 73{,}455 & $0.003$ & 0.042 & $-0.187$ & $-0.012$ & $0.004$ & 0.017 & 0.196 \\
+$(\pi_{f,t-2}-\pi_{f,t-3})/P_{f,t-3}$ & 66{,}554 & $0.004$ & 0.043 & $-0.190$ & $-0.011$ & $0.005$ & 0.017 & 0.199 \\
+$cf_{f,t}=oancf/at$ & 70{,}887 & $0.075$ & 0.108 & $-0.488$ & $0.030$ & $0.080$ & 0.131 & 0.611 \\
+$\Delta cf_{f,t}$ & 70{,}245 & $-0.001$ & 0.078 & $-0.376$ & $-0.032$ & $-0.001$ & 0.028 & 0.375 \\
+$mom_{f,t}$ & 80{,}138 & $0.106$ & 0.472 & $-0.988$ & $-0.177$ & $0.068$ & 0.313 & 2.697 \\\bottomrule
+\end{tabular}\begin{tablenotes}\footnotesize
+\item Fiscal-year endings 1989--2015. Trimmed at $\pm 5\times$IQR.
+\end{tablenotes}\end{threeparttable}\end{table}
+
+\begin{table}[h!]\centering
+\caption{Profitability and Momentum in the I/B/E/S Sample}
+\begin{threeparttable}\small
+\begin{tabular}{lrrrrrr}\toprule
+& Q1 & Q2 & Q3 & Q4 & Q5 & Q5--Q1 \\\midrule
+\multicolumn{7}{l}{\emph{Panel A: Excess Returns}}\\
+$cf$ & $0.154$ & $0.790^{**}$ & $0.913^{***}$ & $1.020^{***}$ & $1.117^{***}$ & $0.963^{***}$ \\
+& $(0.38)$ & $(2.52)$ & $(3.10)$ & $(3.59)$ & $(3.95)$ & $(4.63)$ \\
+$\Delta cf$ & $0.619^{*}$ & $0.723^{**}$ & $0.669^{**}$ & $0.854^{***}$ & $0.850^{**}$ & $0.231^{***}$ \\
+& $(1.73)$ & $(2.41)$ & $(2.31)$ & $(2.87)$ & $(2.39)$ & $(2.71)$ \\
+$mom$ & $0.272$ & $0.690^{**}$ & $0.786^{***}$ & $0.935^{***}$ & $1.201^{***}$ & $0.929^{***}$ \\
+& $(0.64)$ & $(2.22)$ & $(2.92)$ & $(3.47)$ & $(3.29)$ & $(2.82)$ \\\addlinespace
+\multicolumn{7}{l}{\emph{Panel B: CAPM}}\\
+$cf$ & $-0.652^{***}$ & $0.136$ & $0.280$ & $0.375^{**}$ & $0.453^{**}$ & $1.105^{***}$ \\
+& $(-3.57)$ & $(0.75)$ & $(1.56)$ & $(2.10)$ & $(2.50)$ & $(5.44)$ \\
+$\Delta cf$ & $-0.157$ & $0.074$ & $0.092$ & $0.216$ & $0.071$ & $0.227^{**}$ \\
+& $(-0.88)$ & $(0.41)$ & $(0.55)$ & $(1.42)$ & $(0.46)$ & $(2.52)$ \\
+$mom$ & $-0.571^{**}$ & $0.078$ & $0.237$ & $0.382^{**}$ & $0.482^{**}$ & $1.053^{***}$ \\
+& $(-2.49)$ & $(0.39)$ & $(1.30)$ & $(2.26)$ & $(2.27)$ & $(3.55)$ \\\addlinespace
+\multicolumn{7}{l}{\emph{Panel C: FF (1993)}}\\
+$cf$ & $-0.705^{***}$ & $-0.029$ & $0.113$ & $0.237^{**}$ & $0.365^{***}$ & $1.070^{***}$ \\
+& $(-6.52)$ & $(-0.35)$ & $(1.32)$ & $(2.48)$ & $(3.62)$ & $(6.33)$ \\
+$\Delta cf$ & $-0.233^{***}$ & $-0.082$ & $-0.080$ & $0.078$ & $0.015$ & $0.248^{***}$ \\
+& $(-2.67)$ & $(-0.95)$ & $(-1.12)$ & $(1.10)$ & $(0.27)$ & $(2.95)$ \\
+$mom$ & $-0.734^{***}$ & $-0.123$ & $0.068$ & $0.232^{***}$ & $0.438^{***}$ & $1.172^{***}$ \\
+& $(-4.03)$ & $(-1.11)$ & $(0.69)$ & $(3.00)$ & $(3.14)$ & $(3.86)$ \\\addlinespace
+\multicolumn{7}{l}{\emph{Panel D: Carhart (1997)}}\\
+$cf$ & $-0.602^{***}$ & $0.053$ & $0.201^{**}$ & $0.312^{***}$ & $0.442^{***}$ & $1.044^{***}$ \\
+& $(-5.29)$ & $(0.64)$ & $(2.51)$ & $(3.63)$ & $(3.90)$ & $(5.94)$ \\
+$\Delta cf$ & $-0.121$ & $-0.007$ & $-0.012$ & $0.161^{**}$ & $0.091$ & $0.212^{***}$ \\
+& $(-1.53)$ & $(-0.09)$ & $(-0.15)$ & $(2.47)$ & $(1.36)$ & $(2.90)$ \\\bottomrule
+\end{tabular}\begin{tablenotes}\footnotesize
+\item EW with NYSE breakpoints. Top 3000 by previous-June mkt cap, $|prc_{t-1}|>\$5$,
+active analyst coverage, 1990--2013. Newey-West (12 lags). \%/month.
+\end{tablenotes}\end{threeparttable}\end{table}
+
+\begin{table}[h!]\centering
+\caption{Estimating Expectation Stickiness}
+\begin{threeparttable}\small
+\begin{tabular}{lrrr}\toprule
+& (1) & (2) & (3) \\\midrule
+\multicolumn{4}{l}{\emph{Panel A: Dep.\ var.\ $(\pi_{f,t}-F_{t-1}\pi_{f,t})/P_{f,t-2}$}}\\
+$(F_{t-1}\pi-F_{t-2}\pi)/P_{f,t-2}$ & $0.145^{***}$ & & $0.150^{***}$ \\
+ & $(11.09)$ & & $(12.30)$ \\
+$F_{t-1}\pi/P_{f,t-2}$ & & $0.099^{***}$ & \\
+ & & $(7.99)$ & \\
+$F_{t-2}\pi/P_{f,t-2}$ & & $-0.141^{***}$ & \\
+ & & $(-9.41)$ & \\
+$(\pi_{f,t-1}-\pi_{f,t-2})/P_{f,t-2}$ & & & $-0.002$ \\
+ & & & $(-0.17)$ \\\addlinespace
+Observations & 62{,}270 & 62{,}617 & 61{,}015 \\
+$R^2$ & 0.024 & 0.024 & 0.025 \\\addlinespace
+\multicolumn{4}{l}{\emph{Panel B: Dep.\ var.\ $(F_{t-1}\pi-F_{t-2}\pi)/P_{f,t-3}$}}\\
+$(F_{t-2}\pi-F_{t-3}\pi)/P_{f,t-3}$ & $0.055^{**}$ & & $0.070^{**}$ \\
+ & $(2.29)$ & & $(2.38)$ \\
+$F_{t-2}\pi/P_{f,t-3}$ & & $0.025$ & \\
+ & & $(0.83)$ & \\
+$F_{t-3}\pi/P_{f,t-3}$ & & $-0.068^{***}$ & \\
+ & & $(-2.91)$ & \\
+$(\pi_{f,t-2}-\pi_{f,t-3})/P_{f,t-3}$ & & & $-0.014$ \\
+ & & & $(-0.75)$ \\\addlinespace
+Observations & 17{,}170 & 17{,}259 & 16{,}792 \\
+$R^2$ & 0.004 & 0.009 & 0.006 \\\bottomrule
+\end{tabular}\begin{tablenotes}\footnotesize
+\item Standard errors double-clustered at firm/year. Implied $\hat\lambda$:
+0.126 (Panel A col.\,1); 0.055 (Panel B col.\,1).
+\end{tablenotes}\end{threeparttable}\end{table}
+
+\begin{table}[h!]\centering
+\caption{Summary Statistics: $\lambda$ and $\rho$}
+\begin{threeparttable}\small
+\textbf{Panel A: Analyst Level}\\[2pt]
+\begin{tabular}{lrrrrrrrrr}\toprule
+& Count & Mean & SD & p5 & p10 & p25 & p50 & p75 & p90 \\\midrule
+$\lambda_a$ & 7{,}141 & 0.096 & 0.621 & $-0.984$ & $-0.558$ & $-0.138$ & 0.122 & 0.367 & 0.665 \\
+$N_{\lambda_a}$ & 7{,}141 & 26.22 & 34.10 & 2 & 2 & 4 & 12 & 34 & 71 \\
+Experience & 7{,}136 & 7.05 & 5.08 & 1.7 & 2.0 & 3.1 & 5.5 & 9.6 & 15.0 \\
+Firm experience & 7{,}135 & 3.51 & 1.90 & 1.3 & 1.7 & 2.2 & 3.1 & 4.4 & 6.0 \\
+Industry experience & 7{,}136 & 5.33 & 3.62 & 1.5 & 2.0 & 2.7 & 4.3 & 7.0 & 10.4 \\
+Covered industries & 7{,}141 & 3.88 & 2.83 & 1 & 1 & 2 & 3 & 5 & 8 \\
+Covered firms & 7{,}141 & 11.19 & 10.12 & 2 & 2 & 3 & 8 & 16 & 25 \\\bottomrule
+\end{tabular}\\[1em]
+\textbf{Panel B: Firm Level}\\[2pt]
+\begin{tabular}{lrrrrrrrrr}\toprule
+& Count & Mean & SD & p5 & p10 & p25 & p50 & p75 & p90 \\\midrule
+$\lambda_f$ & 7{,}232 & 0.123 & 0.715 & $-1.068$ & $-0.606$ & $-0.138$ & 0.143 & 0.398 & 0.784 \\
+$N_{\lambda_f}$ & 7{,}232 & 8.61 & 6.65 & 2 & 2 & 3 & 7 & 12 & 19 \\
+$\rho_f$ & 12{,}467 & 0.102 & 0.604 & $-0.839$ & $-0.538$ & $-0.191$ & 0.128 & 0.432 & 0.697 \\
+$N_{\rho_f}$ & 12{,}467 & 9.34 & 6.91 & 2 & 2 & 4 & 7 & 12 & 20 \\
+Firm size $\ln(at)$ & 12{,}720 & 5.90 & 2.03 & 2.95 & 3.44 & 4.40 & 5.72 & 7.21 & 8.60 \\
+EPS volatility & 11{,}754 & 0.035 & 0.026 & 0.005 & 0.008 & 0.016 & 0.028 & 0.048 & 0.078 \\\bottomrule
+\end{tabular}\begin{tablenotes}\footnotesize
+\item No observation-level trim of fe/rev applied prior to per-analyst (per-firm) OLS.
+\end{tablenotes}\end{threeparttable}\end{table}
+
+\begin{table}[h!]\centering
+\caption{Explaining $\lambda$}
+\begin{threeparttable}\small
+\textbf{Panel A: Analyst level}\\[2pt]
+\begin{tabular}{lcccccc}\toprule
+& (1) & (2) & (3) & (4) & (5) & (6) \\\midrule
+Experience & $-0.003^{**}$ & & & & & \\
+& $(-2.56)$ & & & & & \\
+Firm experience & & $-0.015^{***}$ & & & & $-0.013^{**}$ \\
+& & $(-4.02)$ & & & & $(-2.06)$ \\
+Industry experience & & & $-0.006^{***}$ & & & $0.006^{*}$ \\
+& & & $(-3.48)$ & & & $(1.85)$ \\
+Covered industries & & & & $-0.011^{***}$ & & $0.001$ \\
+& & & & $(-4.93)$ & & $(0.46)$ \\
+Covered firms & & & & & $-0.004^{***}$ & $-0.005^{***}$ \\
+& & & & & $(-7.10)$ & $(-4.92)$ \\
+Constant & $0.120^{***}$ & $0.149^{***}$ & $0.130^{***}$ & $0.140^{***}$ & $0.146^{***}$ & $0.157^{***}$ \\
+& $(8.84)$ & $(8.78)$ & $(9.28)$ & $(10.39)$ & $(11.89)$ & $(8.57)$ \\\addlinespace
+Observations & 7{,}136 & 7{,}135 & 7{,}136 & 7{,}141 & 7{,}141 & 7{,}135 \\
+$R^2$ & 0.0008 & 0.0022 & 0.0014 & 0.0026 & 0.0052 & 0.0057 \\\bottomrule
+\end{tabular}\\[1em]
+\textbf{Panel B: Firm level}\\[2pt]
+\begin{tabular}{lcccccc}\toprule
+& (1) & (2) & (3) & (4) & (5) & (6) \\\midrule
+Firm size & $-0.016^{***}$ & & & & & $-0.022^{***}$ \\
+& $(-3.75)$ & & & & & $(-4.02)$ \\
+EPS volatility & & $1.615^{***}$ & & & & $1.446^{***}$ \\
+& & $(4.11)$ & & & & $(3.36)$ \\
+Firm forecast disp. & & & $0.081^{*}$ & & & $0.109^{**}$ \\
+& & & $(1.87)$ & & & $(2.06)$ \\
+Within-industry forecast disp. & & & & $-0.014$ & & $0.002$ \\
+& & & & $(-0.26)$ & & $(0.03)$ \\
+Within-industry EPS disp. & & & & & $-1.908^{***}$ & $-3.226^{***}$ \\
+& & & & & $(-2.78)$ & $(-4.37)$ \\
+Constant & $0.229^{***}$ & $0.054^{***}$ & $0.096^{***}$ & $0.122^{***}$ & $0.214^{***}$ & $0.332^{***}$ \\
+& $(6.98)$ & $(3.42)$ & $(6.62)$ & $(10.63)$ & $(6.21)$ & $(5.77)$ \\\addlinespace
+Observations & 7{,}109 & 6{,}925 & 6{,}957 & 7{,}133 & 7{,}132 & 6{,}731 \\
+$R^2$ & 0.0019 & 0.0031 & 0.0006 & 0.0000 & 0.0012 & 0.0080 \\\bottomrule
+\end{tabular}\begin{tablenotes}\footnotesize
+\item Heteroskedasticity-robust $t$-statistics in parentheses.
+\end{tablenotes}\end{threeparttable}\end{table}
+
+\begin{table}[h!]\centering
+\caption{Forecast Errors and Anomaly Signals}
+\begin{threeparttable}\small
+\begin{tabular}{lccc}\toprule
+& (1) & (2) & (3) \\\midrule
+\multicolumn{4}{l}{\emph{Panel A: Dep.\ var.\ $(\pi_{f,t}-F_{t-1}\pi_{f,t})/P_{f,t-2}$}}\\
+$cf_{f,t-1}$ & $0.0078^{***}$ & & \\& $(3.72)$ & & \\
+$\Delta cf_{f,t-1}$ & & $0.0128^{***}$ & \\& & $(5.08)$ & \\
+$mom_{f,t-1}$ & & & $0.0027^{***}$ \\& & & $(4.59)$ \\\addlinespace
+Observations & 71{,}397 & 68{,}628 & 75{,}316 \\
+$R^2$ & 0.002 & 0.001 & 0.002 \\\addlinespace
+\multicolumn{4}{l}{\emph{Panel B: Dep.\ var.\ $(\pi_{f,t}-F_{t-2}\pi_{f,t})/P_{f,t-2}$}}\\
+$cf_{f,t-2}$ & $0.0256^{***}$ & & \\& $(5.28)$ & & \\
+$\Delta cf_{f,t-2}$ & & $0.0102^{***}$ & \\& & $(3.63)$ & \\
+$mom_{f,t-2}$ & & & $0.0040^{***}$ \\& & & $(2.93)$ \\\addlinespace
+Observations & 65{,}005 & 61{,}930 & 65{,}094 \\
+$R^2$ & 0.005 & 0.000 & 0.001 \\\bottomrule
+\end{tabular}\begin{tablenotes}\footnotesize
+\item Standard errors double-clustered at firm/year.
+\end{tablenotes}\end{threeparttable}\end{table}
+
+\begin{table}[h!]\centering
+\caption{Anomalies Sorted by Expectation Stickiness $\lambda_f$}
+\begin{threeparttable}\small
+\begin{tabular}{lrrrrrr}\toprule
+& Q1 & Q2 & Q3 & Q4 & Q5 & Q5--Q1 \\\midrule
+\multicolumn{7}{l}{\emph{Panel A: $cf$ -- Carhart 4F $\alpha$}}\\
+T1 & $-0.382^{**}$ & $0.007$ & $0.227^{***}$ & $0.269^{***}$ & $0.368^{***}$ & $0.750^{***}$ \\
+& $(-2.50)$ & $(0.08)$ & $(2.61)$ & $(2.77)$ & $(2.61)$ & $(3.51)$ \\
+T2 & $-0.048$ & $0.178^{**}$ & $0.352^{***}$ & $0.442^{***}$ & $0.554^{***}$ & $0.602^{***}$ \\
+& $(-0.36)$ & $(2.22)$ & $(3.77)$ & $(5.26)$ & $(4.08)$ & $(3.36)$ \\
+T3 & $-0.731^{***}$ & $-0.271^{**}$ & $0.078$ & $0.189^{**}$ & $0.395^{***}$ & $1.125^{***}$ \\
+& $(-4.25)$ & $(-2.35)$ & $(0.84)$ & $(1.98)$ & $(3.25)$ & $(5.21)$ \\
+T3$-$T1 & & & & & & $0.375^{***}$ \\
+& & & & & & $(2.73)$ \\\addlinespace
+\multicolumn{7}{l}{\emph{Panel B: $\Delta cf$ -- Carhart 4F $\alpha$}}\\
+T1 & $0.017$ & $0.117$ & $0.083$ & $0.142^{*}$ & $0.141$ & $0.125$ \\
+& $(0.17)$ & $(1.26)$ & $(0.88)$ & $(1.83)$ & $(1.10)$ & $(1.31)$ \\
+T2 & $0.268^{**}$ & $0.238^{***}$ & $0.166^{**}$ & $0.329^{***}$ & $0.466^{***}$ & $0.198^{*}$ \\
+& $(2.28)$ & $(2.97)$ & $(2.46)$ & $(3.67)$ & $(3.52)$ & $(1.84)$ \\
+T3 & $-0.232^{**}$ & $-0.148$ & $-0.118$ & $0.120$ & $0.044$ & $0.275^{**}$ \\
+& $(-2.34)$ & $(-1.61)$ & $(-0.99)$ & $(1.46)$ & $(0.49)$ & $(2.55)$ \\
+T3$-$T1 & & & & & & $0.151$ \\
+& & & & & & $(1.18)$ \\\addlinespace
+\multicolumn{7}{l}{\emph{Panel C: $mom$ -- FF3 $\alpha$}}\\
+T1 & $-0.562^{***}$ & $-0.037$ & $0.104$ & $0.231^{***}$ & $0.456^{**}$ & $1.018^{***}$ \\
+& $(-3.07)$ & $(-0.34)$ & $(1.03)$ & $(2.88)$ & $(2.02)$ & $(2.83)$ \\
+T2 & $-0.177$ & $0.036$ & $0.199^{**}$ & $0.356^{***}$ & $0.660^{***}$ & $0.837^{**}$ \\
+& $(-0.88)$ & $(0.31)$ & $(2.00)$ & $(4.67)$ & $(3.71)$ & $(2.56)$ \\
+T3 & $-1.075^{***}$ & $-0.281^{**}$ & $-0.008$ & $0.315^{***}$ & $0.505^{***}$ & $1.580^{***}$ \\
+& $(-5.84)$ & $(-2.27)$ & $(-0.07)$ & $(3.67)$ & $(3.45)$ & $(5.34)$ \\
+T3$-$T1 & & & & & & $0.561^{***}$ \\
+& & & & & & $(3.35)$ \\\bottomrule
+\end{tabular}\end{threeparttable}\end{table}
+
+\begin{table}[h!]\centering
+\caption{Anomalies Sorted by Cash-Flow Persistence $\rho_f$}
+\begin{threeparttable}\small
+\begin{tabular}{lrrrrrr}\toprule
+& Q1 & Q2 & Q3 & Q4 & Q5 & Q5--Q1 \\\midrule
+\multicolumn{7}{l}{\emph{Panel A: $cf$ -- Carhart 4F $\alpha$}}\\
+T1 & $-1.051^{***}$ & $-0.358^{**}$ & $0.068$ & $0.218^{**}$ & $0.296^{***}$ & $1.346^{***}$ \\
+& $(-7.66)$ & $(-2.29)$ & $(0.72)$ & $(2.36)$ & $(2.87)$ & $(6.55)$ \\
+T2 & $-0.433^{***}$ & $-0.073$ & $0.138$ & $0.351^{***}$ & $0.323^{**}$ & $0.756^{***}$ \\
+& $(-2.97)$ & $(-0.99)$ & $(1.66)$ & $(3.65)$ & $(2.45)$ & $(3.53)$ \\
+T3 & $-0.375^{***}$ & $0.000$ & $0.248^{***}$ & $0.303^{***}$ & $0.606^{***}$ & $0.981^{***}$ \\
+& $(-2.80)$ & $(0.00)$ & $(2.93)$ & $(3.42)$ & $(5.34)$ & $(4.92)$ \\
+T3$-$T1 & & & & & & $-0.366^{***}$ \\
+& & & & & & $(-3.25)$ \\\addlinespace
+\multicolumn{7}{l}{\emph{Panel B: $\Delta cf$ -- Carhart 4F $\alpha$}}\\
+T1 & $-0.213^{**}$ & $-0.084$ & $-0.114$ & $-0.046$ & $-0.340^{***}$ & $-0.127$ \\
+& $(-2.11)$ & $(-1.06)$ & $(-1.05)$ & $(-0.52)$ & $(-4.88)$ & $(-1.06)$ \\
+T2 & $-0.091$ & $0.086$ & $-0.006$ & $0.172^{**}$ & $0.133$ & $0.225^{**}$ \\
+& $(-1.13)$ & $(1.07)$ & $(-0.06)$ & $(2.29)$ & $(1.27)$ & $(2.12)$ \\
+T3 & $-0.078$ & $0.012$ & $0.127^{*}$ & $0.291^{***}$ & $0.435^{***}$ & $0.513^{***}$ \\
+& $(-0.76)$ & $(0.14)$ & $(1.80)$ & $(4.42)$ & $(4.34)$ & $(5.09)$ \\
+T3$-$T1 & & & & & & $0.640^{***}$ \\
+& & & & & & $(4.97)$ \\\addlinespace
+\multicolumn{7}{l}{\emph{Panel C: $mom$ -- FF3 $\alpha$}}\\
+T1 & $-1.036^{***}$ & $-0.309^{***}$ & $0.049$ & $0.161^{*}$ & $0.119$ & $1.155^{***}$ \\
+& $(-6.07)$ & $(-2.81)$ & $(0.50)$ & $(1.87)$ & $(0.80)$ & $(3.90)$ \\
+T2 & $-0.743^{***}$ & $-0.172^{*}$ & $0.099$ & $0.228^{***}$ & $0.427^{**}$ & $1.169^{***}$ \\
+& $(-4.33)$ & $(-1.81)$ & $(1.11)$ & $(2.88)$ & $(2.56)$ & $(3.72)$ \\
+T3 & $-0.628^{***}$ & $-0.118$ & $0.067$ & $0.357^{***}$ & $0.729^{***}$ & $1.357^{***}$ \\
+& $(-3.13)$ & $(-1.00)$ & $(0.72)$ & $(5.61)$ & $(3.72)$ & $(3.78)$ \\
+T3$-$T1 & & & & & & $0.202$ \\
+& & & & & & $(1.01)$ \\\bottomrule
+\end{tabular}\end{threeparttable}\end{table}
+
+\end{document}
